@@ -177,9 +177,10 @@ class CloseMarketSelector:
         """
         score = 0
 
-        # 涨速得分（尾盘强势更优）
-        if stock.get('speed', 0):
-            score += stock['speed'] * 10
+        # 涨速得分（尾盘强势更优）- 只考虑正涨速
+        speed = stock.get('speed', 0)
+        if speed > 0:
+            score += min(speed, 10) * 3  # 限制最大得分，避免涨速过高导致分数异常
 
         # 量比得分
         if stock.get('volume_ratio', 0):
